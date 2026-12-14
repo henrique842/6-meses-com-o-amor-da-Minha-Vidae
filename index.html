@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Henrique &amp; Pietra — Nossos 6 Meses</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="crt-cabinet">
+    <div class="scanlines"></div>
+
+    <!-- HUD Arcade 90s -->
+    <header class="hud">
+      <div class="hud-left">
+        <div class="love-banner">
+          <span class="love-pink">TE AMO MEU AMOR</span>
+          <span class="love-heart">♥</span>
+          <span class="love-gold">NOSSOS 6 MESES</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <span class="press-start blink" id="statusPrompt">CLIQUE NA PIETRA</span>
+      </div>
+    </header>
+
+    <!-- Cenário Principal -->
+    <main class="stage" id="stage">
+      <div class="stars" id="starsContainer"></div>
+      <div class="particles" id="particlesContainer"></div>
+
+      <!-- Cards dos Personagens -->
+      <div class="characters-arena">
+        <!-- PIETRA -->
+        <button type="button" class="char-card active-target" id="pietraCard" aria-label="Clicar na Pietra">
+          <div class="pointer-arrow" id="pietraArrow">▼</div>
+          <div class="portrait-frame">
+            <img
+              id="pietraImg"
+              src="image_373524.png"
+              alt="Pietra em Pixel Art"
+            />
+            <canvas id="pietraFallback" width="160" height="160" hidden></canvas>
+          </div>
+          <div class="char-nameplate">PIETRA</div>
+        </button>
+
+        <!-- Coração Central -->
+        <div class="center-emblem" id="centerEmblem">
+          <span class="big-pixel-heart">♥</span>
+        </div>
+
+        <!-- HENRIQUE -->
+        <button type="button" class="char-card" id="henriqueCard" aria-label="Clicar no Henrique">
+          <div class="pointer-arrow hidden" id="henriqueArrow">▼</div>
+          <div class="portrait-frame">
+            <img
+              id="henriqueImg"
+              src="image_3734ed.jpg"
+              alt="Henrique em Pixel Art"
+            />
+            <canvas id="henriqueFallback" width="160" height="160" hidden></canvas>
+          </div>
+          <div class="char-nameplate">HENRIQUE</div>
+        </button>
+
+        <!-- Botão no canto direito (onde foi marcado) -->
+        <button type="button" class="pixel-btn secret-love-btn" id="openSurpriseBtn" title="Abrir surpresa de amor">
+          💌<br />SURPRESA
+        </button>
+      </div>
+
+      <!-- Caixa de Diálogo estilo RPG 16-bit -->
+      <section class="dialogue-box" id="dialogueBox" aria-live="polite">
+        <div class="speaker-tag" id="speakerTag">SISTEMA</div>
+        <p class="dialogue-text" id="dialogueText">
+          Clique na PIETRA para iniciar a história...
+        </p>
+        <div class="dialogue-footer">
+          <button type="button" class="pixel-btn hidden" id="replayBtn">↺ JOGAR DE NOVO</button>
+          <span class="next-cursor hidden" id="nextCursor">▶</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Janela Pop-up com Foto em cima e Mensagem Fofa embaixo -->
+  <div class="modal-backdrop hidden" id="surpriseModal">
+    <div class="modal-window">
+      <div class="modal-header">
+        <span>♥ PARA VOCÊ, MEU AMOR ♥</span>
+      </div>
+
+      <!-- Foto em cima -->
+      <div class="surprise-photo-box">
+        <img id="couplePhotoImg" src="casal.jpg" alt="Foto de Henrique e Pietra" />
+        <div class="photo-fallback" id="couplePhotoFallback" hidden>
+          <span>HENRIQUE &amp; PIETRA</span>
+          <small>Salve a foto como casal.jpg ou escolha abaixo</small>
+        </div>
+      </div>
+      </button>
+
+      <!-- Mensagem fofa de amor embaixo -->
+      <div class="surprise-message-box">
+        <p>
+          "Você e a pessoa que eu mais amo nesse mundo desde do dia que você entrou na minha vida tudo muduo meu amor esses 6 meses com você foi os melhores meses da minha vida quero que venha mais meses com você viu te amo muito ♥"
+        </p>
+      </div>
+
+      <button type="button" class="pixel-btn close-modal-btn" id="closeSurpriseBtn">
+        FECHAR ♥
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

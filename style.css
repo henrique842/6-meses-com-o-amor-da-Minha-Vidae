@@ -1,0 +1,553 @@
+:root {
+  --bg-deep: #14082e;
+  --sky-top: #1d1464;
+  --sky-mid: #4c239c;
+  --sky-bot: #8c37c4;
+  --pixel-pink: #ff2e88;
+  --pixel-red: #ff1e27;
+  --pixel-gold: #ffd43b;
+  --pixel-cyan: #3bc9db;
+  --box-bg: rgba(12, 8, 36, 0.94);
+  --border-light: #ffffff;
+  --border-shadow: #3b2478;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background-color: #090414;
+  color: #ffffff;
+  font-family: 'Press Start 2P', monospace;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow: hidden;
+}
+
+/* Gabinete / Tela CRT */
+.crt-cabinet {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  min-height: 600px;
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bot) 100%);
+  border: 6px solid #e9ecef;
+  box-shadow:
+    0 0 0 6px #2b1957,
+    0 20px 50px rgba(0, 0, 0, 0.85),
+    inset 0 0 60px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+/* Efeito Scanlines TV de tubo */
+.scanlines {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  z-index: 20;
+}
+
+/* HUD Superior */
+.hud {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 20px;
+  background: rgba(10, 5, 30, 0.55);
+  border-bottom: 4px solid rgba(255, 255, 255, 0.25);
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.love-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  text-shadow: 3px 3px 0 #000;
+  flex-wrap: wrap;
+}
+
+.love-pink {
+  color: var(--pixel-pink);
+}
+
+.love-heart {
+  color: var(--pixel-red);
+  font-size: 15px;
+}
+
+.love-gold {
+  color: var(--pixel-gold);
+}
+
+.hud-right {
+  font-size: 12px;
+  color: var(--pixel-gold);
+  text-shadow: 3px 3px 0 #000;
+  text-align: right;
+}
+
+.blink {
+  animation: blinker 1s steps(2, start) infinite;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Botões Pixelados */
+.pixel-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  color: #fff;
+  background: #3b2478;
+  border: 3px solid #fff;
+  box-shadow: 3px 3px 0 #000;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: transform 0.1s, background 0.15s;
+}
+
+.pixel-btn:hover {
+  background: var(--pixel-pink);
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #000;
+}
+
+/* Botão no canto direito ao lado do Henrique */
+.secret-love-btn {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--pixel-pink);
+  border-color: var(--pixel-gold);
+  font-size: 8px;
+  line-height: 1.5;
+  padding: 8px 7px;
+  text-align: center;
+  z-index: 9;
+  animation: pulseBtn 1.4s steps(2) infinite;
+}
+
+.secret-love-btn:hover {
+  background: var(--pixel-red);
+}
+
+.secret-love-btn:active {
+  transform: translateY(calc(-50% + 2px));
+}
+
+@keyframes pulseBtn {
+  50% {
+    box-shadow: 0 0 14px var(--pixel-gold), 3px 3px 0 #000;
+  }
+}
+
+/* Palco / Arena */
+.stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  z-index: 5;
+}
+
+.stars,
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  box-shadow: 0 0 6px #fff;
+  animation: twinkle 1.6s steps(2) infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.floating-heart {
+  position: absolute;
+  color: var(--pixel-pink);
+  text-shadow: 2px 2px 0 #000;
+  animation: floatUp 2.6s linear forwards;
+  z-index: 15;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-260px) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Arena dos Personagens */
+.characters-arena {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 16px;
+  margin: auto 0;
+  padding: 10px 76px 10px 10px;
+}
+
+.char-card {
+  position: relative;
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.15s steps(2);
+}
+
+.char-card:hover {
+  transform: translateY(-6px);
+}
+
+.char-card.active-target .portrait-frame {
+  border-color: var(--pixel-gold);
+  box-shadow:
+    0 0 0 4px #000,
+    0 0 24px rgba(255, 212, 59, 0.85);
+}
+
+.char-card.speaking .portrait-frame {
+  border-color: var(--pixel-pink);
+  transform: scale(1.04);
+}
+
+.pointer-arrow {
+  color: var(--pixel-gold);
+  font-size: 18px;
+  text-shadow: 2px 2px 0 #000;
+  margin-bottom: 8px;
+  animation: bounceArrow 0.7s steps(2) infinite;
+}
+
+@keyframes bounceArrow {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.portrait-frame {
+  width: 180px;
+  height: 180px;
+  border: 5px solid #ffffff;
+  box-shadow: 0 0 0 4px #000000, 6px 6px 0 rgba(0, 0, 0, 0.6);
+  background: #22114b;
+  overflow: hidden;
+  transition: transform 0.15s steps(2), border-color 0.2s;
+}
+
+.portrait-frame img,
+.portrait-frame canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.char-nameplate {
+  margin-top: 12px;
+  background: #12082e;
+  border: 3px solid #ffffff;
+  box-shadow: 3px 3px 0 #000;
+  padding: 6px 14px;
+  font-size: 12px;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+.center-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.big-pixel-heart {
+  font-size: 38px;
+  color: var(--pixel-pink);
+  text-shadow: 4px 4px 0 #000;
+  transition: transform 0.25s steps(2);
+}
+
+.center-emblem.love-burst .big-pixel-heart {
+  transform: scale(1.45);
+  color: var(--pixel-red);
+}
+
+/* Caixa de Diálogo RPG */
+.dialogue-box {
+  position: relative;
+  z-index: 8;
+  background: var(--box-bg);
+  border: 4px solid #ffffff;
+  box-shadow:
+    inset 0 0 0 4px var(--border-shadow),
+    0 6px 0 #000;
+  padding: 22px 20px 16px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.speaker-tag {
+  position: absolute;
+  top: -16px;
+  left: 18px;
+  background: var(--pixel-pink);
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  box-shadow: 3px 3px 0 #000;
+  padding: 4px 12px;
+  font-size: 11px;
+}
+
+.speaker-tag.henrique {
+  background: #1c7ed6;
+}
+
+.speaker-tag.system {
+  background: #495057;
+}
+
+.dialogue-text {
+  font-size: 13px;
+  line-height: 1.85;
+  color: #ffffff;
+  white-space: pre-line;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.dialogue-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 10px;
+  min-height: 28px;
+}
+
+.next-cursor {
+  color: var(--pixel-gold);
+  font-size: 14px;
+  animation: blinker 0.7s steps(2) infinite;
+}
+
+/* Modal da Surpresa (Foto em cima + Mensagem embaixo) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 3, 22, 0.85);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-window {
+  background: #1a0d3d;
+  border: 5px solid #ffffff;
+  box-shadow: 0 0 0 5px var(--pixel-pink), 8px 8px 0 #000;
+  padding: 20px;
+  max-width: 440px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.modal-header {
+  font-size: 12px;
+  color: var(--pixel-gold);
+  text-shadow: 2px 2px 0 #000;
+}
+
+.surprise-photo-box {
+  width: 230px;
+  height: 210px;
+  border: 4px solid var(--pixel-gold);
+  box-shadow: 4px 4px 0 #000;
+  background: #11072b;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.surprise-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  color: var(--pixel-pink);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.photo-fallback small {
+  color: #fff;
+  font-size: 8px;
+}
+
+.small-btn {
+  font-size: 9px;
+  padding: 6px 10px;
+}
+
+.surprise-message-box {
+  background: rgba(10, 5, 28, 0.9);
+  border: 3px solid var(--pixel-pink);
+  padding: 14px;
+  font-size: 10px;
+  line-height: 1.75;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.close-modal-btn {
+  background: var(--pixel-pink);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 680px) {
+  .love-banner {
+    font-size: 10px;
+  }
+
+  .characters-arena {
+    padding-right: 0;
+    padding-bottom: 44px;
+  }
+
+  .secret-love-btn {
+    top: auto;
+    bottom: 0;
+    right: 10px;
+    transform: none;
+  }
+
+  .portrait-frame {
+    width: 125px;
+    height: 125px;
+  }
+
+  .big-pixel-heart {
+    font-size: 24px;
+  }
+
+  .dialogue-text {
+    font-size: 11px;
+    line-height: 1.75;
+  }
+
+  .hud-right {
+    width: 100%;
+    text-align: left;
+  }
+}
+.surprise-photo-box {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border: 4px solid var(--pixel-gold);
+  box-shadow: 4px 4px 0 #000;
+  background: #11072b;
+  overflow: hidden;
+  display: block;
+}
+
+.surprise-photo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.surprise-photo-box img[hidden],
+.photo-fallback[hidden] {
+  display: none !important;
+}
+
+.photo-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  color: var(--pixel-pink);
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.photo-fallback small {
+  color: #fff;
+  font-size: 8px;
+}
